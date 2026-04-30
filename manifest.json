@@ -1,0 +1,15 @@
+{
+  "name": "釣魚日誌離線版",
+  "short_name": "釣魚日誌",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

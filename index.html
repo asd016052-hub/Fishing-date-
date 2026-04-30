@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>釣魚日誌（離線版）</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="stylesheet" href="style.css"/>
+<meta name="theme-color" content="#0f766e"/>
+<link rel="apple-touch-icon" href="icon.svg"/>
+</head>
+<body>
+
+<header>
+  <h1>釣魚日誌</h1>
+  <p>離線可用・無照片穩定版</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>新增紀錄</h2>
+
+    <label>釣點
+      <input id="spot" placeholder="例如：馬南、保七南堤、東吉嶼">
+    </label>
+
+    <label>魚種
+      <input id="fish" placeholder="例如：紅沙、臭肚、藍鰭鰺">
+    </label>
+
+    <div class="grid">
+      <label>數量
+        <input id="count" type="number" min="1" value="1">
+      </label>
+
+      <label>重量
+        <input id="weight" placeholder="例如：2">
+      </label>
+
+      <label>單位
+        <select id="unit">
+          <option>台斤</option>
+          <option>公斤</option>
+          <option>公克</option>
+          <option>兩</option>
+        </select>
+      </label>
+    </div>
+
+    <label>潮汐
+      <select id="tide">
+        <option>尚未填寫</option>
+        <option>滿潮前</option>
+        <option>滿潮後</option>
+        <option>退潮</option>
+        <option>乾潮底</option>
+        <option>漲潮</option>
+        <option>轉流</option>
+      </select>
+    </label>
+
+    <label>釣法
+      <select id="method">
+        <option>尚未填寫</option>
+        <option>磯釣</option>
+        <option>前打</option>
+        <option>灘釣</option>
+        <option>路亞</option>
+        <option>船釣</option>
+        <option>沉底</option>
+      </select>
+    </label>
+
+    <label>備註
+      <textarea id="note" rows="4" placeholder="釣組、餌料、魚訊、釣棚、現場狀況..."></textarea>
+    </label>
+
+    <button id="saveBtn" class="primary" type="button">儲存</button>
+    <div id="saveStatus" class="save-status hidden"></div>
+  </section>
+
+  <section class="card">
+    <h2>搜尋</h2>
+    <div class="grid2">
+      <label>釣點搜尋
+        <input id="searchSpot" placeholder="例如：馬南">
+      </label>
+      <label>魚種搜尋
+        <input id="searchFish" placeholder="例如：紅沙">
+      </label>
+    </div>
+    <button id="clearSearchBtn" type="button">清除搜尋</button>
+  </section>
+
+  <section class="card">
+    <h2>統計</h2>
+    <div id="stats"></div>
+  </section>
+
+  <section class="card">
+    <h2>紀錄</h2>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
